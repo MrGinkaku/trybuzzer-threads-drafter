@@ -1,0 +1,23 @@
+{
+ "campaign_id": "marlowe",
+ "name": "Marlowe Summarecon Serpong - Threads Campaign (TryBuzzer)",
+ "claim": {"cpm": 5000, "min_views": 5000, "max_views": 400000, "deadline": "H+7 from upload date",
+           "notes": ["Do not claim below min views", "Do not delete the post during the campaign", "Organic views only", "No verification code needed", "Account logo is free"]},
+ "neutral_terms": ["Marlowe", "The Springs", "Gading", "Serpong", "Goldfinch", "GS", "Springs", "Summarecon", "Cluster"],
+ "visual": {"mode": "not_needed", "note": "Brief: TIDAK PERLU PAKAI FOTO/VIDEO APAPUN (p.1)"},
+ "rules": [
+  {"id": "M-01", "type": "required_term", "term": "The Springs", "case_sensitive": true, "severity": "FAIL", "source": "p.1 objective", "description": "Talk about living in The Springs"},
+  {"id": "M-02", "type": "required_term", "term": "Marlowe", "case_sensitive": true, "severity": "FAIL", "source": "p.1 objective 'Memperkenalkan Marlowe'", "description": "Marlowe is named (introduced) in the post"},
+  {"id": "M-03", "type": "max_hashtags", "n": 5, "severity": "FAIL", "source": "p.1 'Hashtag (Maks. 5)'", "description": "Max 5 hashtags (none mandatory)"},
+  {"id": "M-04", "type": "forbidden_regex", "pattern": "\\b(lebih (murah|bagus|baik|unggul|oke) (dari|daripada|dibanding)|ngalahin|kalahin|mengalahkan)\\b", "flags": "i", "severity": "FAIL", "source": "p.3 Don'ts 'membandingkan ... tanpa dasar'", "message": "unsupported comparison with others", "description": "No unsupported comparison claims"},
+  {"id": "M-05", "type": "review_flag", "pattern": "\\bbsd\\b|alam sutera|paramount|citra raya|lippo|kelapa gading|pik\\b", "severity": "WARNING", "source": "p.3 Don'ts", "message": "names other developers/areas: avoid comparisons unless approved", "description": "Other developers/areas mentioned"},
+  {"id": "M-06", "type": "review_flag", "pattern": "\\d{2,}|\\brp\\b|\\bjuta\\b|\\bmiliar\\b|\\bm2\\b|\\bcicilan\\b|\\bdp\\b|\\bdiskon\\b|\\bpromo\\b|\\binvestasi\\b|capital gain|naik harga", "severity": "WARNING", "source": "p.3 Do's/Don'ts 'informasi yang telah disetujui'", "message": "price/spec/promo/investment info must come from official approved channels", "description": "No unapproved facts, numbers or promo"},
+  {"id": "M-07", "type": "review_flag", "pattern": "\\b(tiga lantai|3 lantai|desain modern|luas tanah|luas bangunan|tipe rumah)\\b", "severity": "WARNING", "source": "p.1 objective 'Jangan membahas hunian Marlowenya' vs p.2 angle D", "message": "discusses the Marlowe house itself: contradicts objective; confirm with user", "description": "Focus on living in The Springs, not the house"},
+  {"id": "M-08", "type": "forbidden_regex", "pattern": "\\b(hubungi|whatsapp|daftar sekarang|hanya hari ini|segera miliki|dp ringan|cicilan ringan|booking sekarang|stok terbatas)\\b", "flags": "i", "severity": "WARNING", "source": "p.3 'Hindari ... seperti brosur properti'", "message": "brochure/hard-sell wording", "description": "Not promotional / brochure-like"},
+  {"id": "M-09", "type": "review_flag", "pattern": "\\b(kemarin|tadi|minggu lalu|bulan lalu)\\s+(gue|gw|aku|saya)\\b|\\bgue (udah|pernah) (tinggal|survey|survei|liat|lihat)\\b", "severity": "WARNING", "source": "rule i", "message": "first-person experience claim: only keep if true", "description": "No fabricated personal experience or visit"},
+  {"id": "M-10", "type": "manual_confirm", "source": "p.1 Mentions table '@summarecon_serpong' vs p.3 'Tidak perlu menyebutkan Summarecon Serpong'", "description": "CONFLICT: decide whether to include @summarecon_serpong (table lists it; a Don't line says brand mention is unnecessary). Default draft omits it."},
+  {"id": "M-11", "type": "manual_confirm", "source": "p.1 Threads Topic", "description": "Threads topic selected: Gading Serpong / Properti / The Springs"},
+  {"id": "M-12", "type": "manual_confirm", "source": "p.1 Niche; rule f", "description": "Account niche is General or Property"},
+  {"id": "M-13", "type": "manual_confirm", "source": "p.3 Do's", "description": "Any statement about Marlowe/The Springs (e.g. 'affordable', 'masih hijau') is supported by official Summarecon Serpong materials"}
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "campaign_id": "spinjam",
+ "name": "SPinjam Podcast (Suara Berkelas) - Threads Campaign (TryBuzzer)",
+ "claim": {"cpm": 5000, "min_views": 5000, "max_views": 500000, "deadline": "H+7 from upload date",
+           "notes": ["Do not claim below min views", "Do not delete the post during the campaign", "Organic views only", "No verification code needed", "Account logo is free"]},
+ "neutral_terms": ["SPinjam", "Suara", "Berkelas", "Bilal", "Faranov", "Yodhi", "CFP", "KPR", "TAKAR"],
+ "visual": {"mode": "optional", "note": "Brief: screenshot of interesting moments only, no full video (p.1)"},
+ "rules": [
+  {"id": "S-01", "type": "required_any_literal", "terms": ["spinjam", "pinjaman", "podcast suara berkelas", "https://www.youtube.com/watch?v=gN3VVtKBmkg"], "severity": "FAIL", "source": "p.2 'PILIH SALAH 1 + WAJIB TULIS dgn HURUF KECIL'", "description": "At least one mandatory keyword written literally in lowercase"},
+  {"id": "S-02", "type": "max_hashtags", "n": 5, "severity": "FAIL", "source": "p.1 'Hashtag (Maks. 5)'", "description": "Max 5 hashtags"},
+  {"id": "S-03", "type": "allowed_hashtags", "tags": ["#SuaraBerkelas", "#SPinjam", "#JelasTanpaJebakan", "#Podcast", "#Edukasi"], "severity": "WARNING", "source": "p.1 hashtag list", "description": "Use the brief's listed hashtags (brief does not explicitly say they are all mandatory: UNKNOWN, ask user)"},
+  {"id": "S-04", "type": "review_flag", "pattern": "\\d+\\s?%|\\bpersen\\b|\\b\\d+\\s?(bulan|tahun)\\b", "severity": "WARNING", "source": "p.3-4 timestamp table; rule i", "message": "figure must match the brief's video timestamps exactly (30% installment cap @27:15-27:35.8 / 31:46-32:23; 15% consumptive debt cap @35:50-36:41; 3-month income test @23:01-24:28)", "description": "Numbers must be traceable to the brief"},
+  {"id": "S-05", "type": "forbidden_regex", "pattern": "\\b(ayo|yuk|segera)\\s+(pinjam|ajukan)|pinjam (aja|saja|sekarang)|dijamin cair|pasti (cair|disetujui)|bunga 0\\s?%|tanpa (bunga|risiko)", "flags": "i", "severity": "FAIL", "source": "p.1 objective 'not pushed to borrow'", "message": "pushes borrowing or makes an unsupported financial claim", "description": "No pressure to borrow / no unsupported financial claims"},
+  {"id": "S-06", "type": "review_flag", "pattern": "\\b\\d{1,2}:\\d{2}\\b", "severity": "WARNING", "source": "p.3-4 table", "message": "timestamp in text must be one printed in the brief", "description": "Timestamps only from the brief"},
+  {"id": "S-07", "type": "review_flag", "pattern": "\\b(kemarin|tadi|minggu lalu|bulan lalu)\\s+(gue|gw|aku|saya)\\b", "severity": "WARNING", "source": "rule i", "message": "first-person event claim: only keep if true", "description": "No fabricated personal experience"},
+  {"id": "S-10", "type": "manual_confirm", "source": "p.1 'Topic Threads yang WAJIB dipilih'", "description": "Threads topic selected when posting: one of Spin Jam / Pin Jol / Pinjaman / Finance"},
+  {"id": "S-11", "type": "manual_confirm", "source": "p.1 Niche; rule f", "description": "Account niche is Lifestyle, Education or Finance"},
+  {"id": "S-12", "type": "manual_confirm", "source": "p.2 'Pesan Utama'", "description": "Post carries at least one required main message faithfully (loans are a neutral tool; purpose decides productive vs consumptive; etc.)"},
+  {"id": "S-13", "type": "manual_confirm", "source": "p.1 hashtags; p.5 claim step iv", "description": "Decide whether to include the brief's hashtags (brief says include all required hashtags but marks none as mandatory)"}
+ ]
+}

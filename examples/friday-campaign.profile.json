@@ -1,0 +1,22 @@
+{
+ "campaign_id": "friday",
+ "name": "Friday - Threads Campaign (TryBuzzer)",
+ "claim": {"cpm": 6000, "min_views": 3000, "max_views": 200000, "deadline": "H+7 from upload date",
+           "notes": ["Do not claim below min views", "Do not delete the post during the campaign", "Organic views only: no ads, boosting, FYP services, view bots", "No verification code needed", "Violators may be blacklisted"]},
+ "neutral_terms": ["Fridaysocialapp", "UI", "UGM", "ITB", "BINUS", "UPH", "Prasmul", "NUS", "NTU", "Monash"],
+ "visual": {"mode": "required", "note": "Brief: WAJIB foto/screenshot yang berhubungan dengan topik (p.2); reference folder is a Google Drive link the skill cannot open"},
+ "rules": [
+  {"id": "F-01", "type": "required_term", "term": "Fridaysocialapp", "case_sensitive": false, "severity": "FAIL", "source": "p.2 'WAJIB sebut Fridaysocialapp'", "description": "Name Fridaysocialapp in the post (plain text)"},
+  {"id": "F-02", "type": "forbidden_regex", "pattern": "@\\s?friday\\w*", "flags": "i", "severity": "FAIL", "source": "p.2 'bukan mention atau tag akun'", "message": "Do not mention/tag the brand account", "description": "No @mention/tag of the Friday account"},
+  {"id": "F-03", "type": "min_english_ratio", "threshold": 0.30, "severity": "FAIL", "source": "p.2 and rule g 'minimal 30% Bahasa Inggris'", "description": "At least 30% English words"},
+  {"id": "F-04", "type": "max_hashtags", "n": 5, "severity": "FAIL", "source": "p.1 'Hashtag (Maks. 5)'", "description": "Max 5 hashtags (none are mandatory: brief lists '-')"},
+  {"id": "F-05", "type": "max_term_count", "term": "Fridaysocialapp", "max": 1, "severity": "WARNING", "source": "p.2 'terlalu sering menyebut'", "description": "Do not over-mention the brand"},
+  {"id": "F-06", "type": "forbidden_regex", "pattern": "\\b(wajib (coba|download|install|pakai)|download sekarang|solusi terbaik|jangan sampai ketinggalan|link di bio|diskon|promo)\\b", "flags": "i", "severity": "WARNING", "source": "p.2 'JANGAN TERLALU PROMOSIONAL'", "message": "ad-like wording", "description": "No over-promotional ad language"},
+  {"id": "F-07", "type": "review_flag", "pattern": "\\b(kemarin|tadi|minggu lalu|bulan lalu|waktu itu)\\s+(gue|gw|aku|saya)\\b|\\bpas (gue|aku)\\b", "severity": "WARNING", "source": "p.2 'DILARANG manipulasi konten'; rule i", "message": "first-person event claim: only keep if it really happened", "description": "No fabricated personal experience"},
+  {"id": "F-10", "type": "manual_confirm", "source": "p.1 DISCLAIMER", "description": "Account is PERSONAL, female, age 21-35, uses real-face profile picture and real-name username"},
+  {"id": "F-11", "type": "manual_confirm", "source": "p.1 Niche; rule f", "description": "Account niche is Lifestyle"},
+  {"id": "F-12", "type": "manual_confirm", "source": "p.2 'Tag Community'", "description": "Threads community tag JodohThreads/Dating Threads selected when posting"},
+  {"id": "F-13", "type": "manual_confirm", "source": "p.2 'WAJIB tambahan foto/screenshot'", "description": "Photo/screenshot is relevant to the topic; any real app screenshot has consent of people shown"},
+  {"id": "F-14", "type": "manual_confirm", "source": "rules d, e, j", "description": "Organic only; post will not be deleted during the campaign"}
+ ]
+}
